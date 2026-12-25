@@ -1,3 +1,5 @@
+![RepoGuard — Oncilla Digital Archive, illustrative cover](docs/brand/cover.jpg)
+
 # RepoGuard
 
 **Локальная проверка репозитория перед публикацией.** Открой папку с проектом и посмотри, что стоит проверить до отправки кода на GitHub или коллегам.

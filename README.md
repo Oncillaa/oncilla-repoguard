@@ -1,3 +1,5 @@
+![RepoGuard — Oncilla Digital Archive, illustrative cover](docs/brand/cover.jpg)
+
 # RepoGuard
 
 **A local workbench for reviewing a repository before you share it.**

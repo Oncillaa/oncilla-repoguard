@@ -6,3 +6,57 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 
 .exports-right{display:grid;gap:7px}.path-opt{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer}.path-opt input{accent-color:var(--blue);width:15px;height:15px}
+
+/* Digital Archive / Monolith — review surfaces designed as a field dossier. */
+:root{--bg:#101113;--panel:#1b1c20;--panel2:#26272b;--line:#3d3f45;--text:#f0ede7;--muted:#c0bdb5;--sub:#aaa8a1;--blue:#afc0ff;--green:#a8c6a9;--red:#edac9d;--amber:#e4c49e}
+body{background:var(--bg)}
+header{background:#141517;border-bottom-color:#4b4c50}
+.brand img{filter:saturate(.48)}
+.brand{letter-spacing:-.065em}
+.by{color:#b1aca1;letter-spacing:.13em}
+button,select{border-radius:3px;background:var(--panel2);border-color:#53565e}
+button.primary{background:#3657ce;border-color:#7188ee;color:white;box-shadow:inset 0 1px 0 #ffffff20}
+button.primary:hover{background:#4b6cdd}
+.quiet{background:transparent;border-color:transparent}
+.hero{margin-top:23px;padding:30px 28px;gap:4%;border:1px solid #4d4c50;border-left:3px solid #b9b7ac;background:linear-gradient(115deg,#252426,#18191c 62%);box-shadow:0 14px 30px #0002}
+.eyebrow,.over{font-size:10px;letter-spacing:.14em;color:#bdb9b0}
+em{color:#93949f}
+.bar{background:#9eaff2}
+.intro h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.06em;line-height:1.06;font-size:clamp(36px,4.1vw,64px)}
+.lead{color:#d0cbc1}
+.instrument img{filter:saturate(.42);max-height:203px}
+.instrument figcaption{color:#c0bcb2;letter-spacing:.12em}
+.section-top h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em;font-size:clamp(27px,3vw,35px)}
+.dataset{background:#2a2e3b;border-color:#5f6b8c;border-radius:2px;color:#dae1ff}
+.metrics{background:#201f21;border-radius:3px;box-shadow:0 7px 20px #0002}
+.metric{padding:15px 16px}
+.stat-index{color:#c3b9ab;letter-spacing:.13em}
+.m-number{color:#f6efe3;font-weight:570}
+.metric:nth-child(3) .m-number{color:var(--red)}
+.pane{border-radius:3px;box-shadow:0 9px 22px #0002}
+.pane-head h3,.export h3{font-weight:600;letter-spacing:-.035em;color:#ebe6dc}
+.pane-head .eyebrow{color:#b7b2a7}
+.row{border-bottom-color:#37383d}
+.row:hover{background:#25262d}
+.row[aria-pressed=true]{background:#293044}
+.detail .pane-head{background:#222328;border-bottom:1px solid #3c3e45;margin-bottom:12px}
+.detail h4{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;color:#f4eee2}
+.description,.suggestion p,.method p{color:#d1cec6}
+.suggestion{border-left-color:#9faff7;background:#262b37;border-radius:1px}
+.suggestion .over{color:#ced7fb}
+.pill{border-radius:2px}
+.pill.low{border-color:#6577a3;background:#252c40}
+.signal{border-radius:2px}
+.export{border-radius:2px;background:#222327}
+footer{color:#bcb6a9}
+@media(max-width:850px){.hero{padding:23px 20px}}
+@media(max-width:670px){.hero{margin-top:14px;padding:20px 14px 18px}.intro h1{font-size:clamp(33px,8.5vw,47px)}.metric{padding:10px 12px 11px}.section-top h2{font-size:26px}.eyebrow{letter-spacing:.1em}}
+@media(max-width:355px){.section-top h2{font-size:22px}.hero .eyebrow{font-size:9px}}
+/* Compact paper inspection ledger; the actual evidence remains on dark panels. */
+.metrics{background:#dcd7cc;border-color:#9c978e;color:#29292c;box-shadow:inset 0 1px 0 #f4f0e3}
+.metric+.metric{border-left-color:#aba59a}
+.metric .stat-index{color:#5b5956}
+.metric .m-number{color:#26262b}
+.metric:nth-child(3) .m-number{color:#9a3930}
+.metric .metric-label{color:#4a4948}
+@media(max-width:670px){.metric:nth-child(n+3){border-top-color:#aba59a}.metric:nth-child(3){border-left:0}}
