@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; worker-src 'self'; font-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="color-scheme" content="dark"><meta name="theme-color" content="#0a1017">
+  <meta name="description" content="A local-first repository inspection workbench. Review source hygiene, dependency and documentation signals without sending your files anywhere.">
+  <title>RepoGuard · Oncilla</title><link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<a href="#workbench" class="skip" data-i="jump">Jump to workbench</a>
+<header><div class="shell top"><a class="brand" href="#home"><img src="assets/mark.svg" alt="" width="34" height="34"><b>RepoGuard</b></a><span class="by">/ ONCILLA LABS</span><nav><a href="#workbench" data-i="bench">Workbench</a><a href="#method" data-i="method">Method</a></nav><div class="top-end"><span class="online"><i></i><span data-i="local">Local only</span></span><button type="button" class="lang" id="lang" aria-label="Переключить язык на русский">RU</button></div></div></header>
+<main id="home" class="shell">
+<section class="hero">
+ <div class="intro"><p class="eyebrow"><span class="bar"></span> FIELD TOOLS <em>/</em> RG–01</p>
+  <h1 data-i="headline">Repository inspection.</h1><p class="lead" data-i="lead">Review what you’re about to share. Find exposed values, dependency signals and missing project essentials, all on your device.</p>
+  <div class="actions">
+    <button id="folder-btn" class="primary" type="button"><span aria-hidden="true">▱</span> <span data-i="folder">Open folder</span></button>
+    <button id="files-btn" type="button"><span data-i="files">Choose files</span></button>
+    <button id="demo-btn" type="button" class="quiet"><span aria-hidden="true">↻</span> <span data-i="example">Load demo</span></button>
+  </div>
+  <input type="file" id="folder-input" webkitdirectory multiple hidden><input type="file" id="files-input" multiple hidden>
+ </div>
+ <figure class="instrument"><img src="assets/instrument.svg" width="370" height="215" alt=""><figcaption><span>FIG. 01</span> LOCAL INSPECTION ARRAY</figcaption></figure>
+</section>
+<section id="workbench" aria-labelledby="report-title">
+ <div class="section-top"><div><p class="eyebrow"><span class="bar"></span> <span data-i="workspace">WORKSPACE</span> <em>/</em> 01</p><h2 id="report-title" data-i="report">Inspection report</h2></div><div class="dataset"><i></i><span id="dataset-text"></span></div></div>
+ <p class="announce" role="status" aria-live="polite" id="status"></p>
+ <div class="metrics" id="metrics"></div>
+ <div class="panes"><section class="pane findings"><div class="pane-head"><div class="eyebrow">01 <em>/</em> <span data-i="results">RESULTS</span></div><h3 data-i="queue">Review queue</h3></div>
+ <div class="filters"><label><span data-i="severity">Priority</span><select id="severity"></select></label><label><span data-i="category">Type</span><select id="category"></select></label></div>
+ <div class="list-summary" id="list-summary" aria-live="polite"></div><div class="rows" id="rows"></div></section>
+ <section class="pane detail" aria-labelledby="detail-heading"><div class="pane-head"><div class="eyebrow">02 <em>/</em> <span data-i="inspector">INSPECTOR</span></div><h3 id="detail-heading" data-i="detail">Finding detail</h3></div><div id="detail"></div></section></div>
+ <div class="evidence-grid"><section class="pane"><div class="pane-head"><div class="eyebrow">03 <em>/</em> <span data-i="evidence">EVIDENCE</span></div><h3 data-i="signals">Project signals</h3></div><div class="signal-grid" id="signals"></div><p class="note inset" data-i="signalsNote">File indicators only. Test files do not establish coverage or passing tests.</p></section>
+ <section class="pane"><div class="pane-head"><div class="eyebrow">04 <em>/</em> <span data-i="inventory">INVENTORY</span></div><h3 data-i="manifests">Dependency manifests</h3></div><div id="manifests"></div><p id="skips" class="note inset"></p></section></div>
+ <div class="export"><div><div class="eyebrow">OUTPUT <em>/</em> 05</div><h3 data-i="export">Export report</h3><p class="note" data-i="exportNote">Includes relative file paths and line numbers. No source excerpts or matched values. Check paths before sharing.</p></div><div class="exports-right"><label class="path-opt"><input id="include-paths" type="checkbox"><span data-i="includePaths">Include relative file paths</span></label><div class="actions"><button id="json-btn" type="button">↓ JSON</button><button id="md-btn" type="button">↓ Markdown</button><button id="clear" class="quiet" type="button" data-i="clear">Clear session</button></div></div></div>
+</section>
+<details id="method" class="method"><summary><span data-i="how">Method & limitations</span></summary><p data-i="how1">Only files you explicitly choose are inspected. Nothing is executed, uploaded or saved in browser storage. Reloading discards imported data. Folder import preserves structure; individual file selection cannot preserve subfolder paths.</p><p data-i="how2">Rules look for common patterns, not confirmed vulnerabilities. They do not consult CVE databases, inspect Git history, run tests or measure coverage. Review findings yourself; an empty report is not a security guarantee.</p><p id="limits"></p></details>
+</main><footer><div class="shell"><span>ONCILLA LABS <em>/</em> RG–01</span><span>REPOGUARD <em>·</em> V1.0</span></div></footer>
+<noscript>RepoGuard runs locally in your browser and needs JavaScript. No server upload is available.</noscript>
+<script type="module" src="src/app.mjs"></script>
+</body></html>

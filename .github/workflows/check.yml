@@ -1,0 +1,24 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm run check && npm test
+      - name: Install browser test runner
+        run: |
+          python3 -m venv "$RUNNER_TEMP/rg-qa"
+          "$RUNNER_TEMP/rg-qa/bin/pip" install 'playwright==1.56.0'
+      - name: Exercise local file import and report export in Chrome
+        env:
+          REPOGUARD_CHROMIUM: /usr/bin/google-chrome
+        run: '"$RUNNER_TEMP/rg-qa/bin/python" tests/browser.py'
