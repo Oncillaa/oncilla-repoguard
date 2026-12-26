@@ -2,7 +2,7 @@
 import http from 'node:http';
 import fs from 'node:fs/promises';
 const assets=['index.html','assets/mark.svg','assets/instrument.svg','src/app.mjs','src/engine.mjs','src/worker.mjs','src/intake.mjs','src/i18n.mjs','src/demo.mjs','src/style.css'];
-const mime={html:'text/html; charset=utf-8',svg:'image/svg+xml',css:'text/css; charset=utf-8',mjs:'text/javascript; charset=utf-8'};
+const mime={jpg:'image/jpeg',webp:'image/webp',html:'text/html; charset=utf-8',svg:'image/svg+xml',css:'text/css; charset=utf-8',mjs:'text/javascript; charset=utf-8'};
 const port=Number(process.argv[2]??4173);
 if(!Number.isInteger(port)||port<0||port>65535)throw new Error('Port must be 0–65535');
 const server=http.createServer(async(req,res)=>{
